@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>僵尸人力资源部 | 诚聘人类（真的不吃脑子）</title>
+<style>
+  :root{
+    --bg:#0a0f0a;
+    --panel:#111a11;
+    --line:#243522;
+    --green:#8ecf6a;
+    --green-dim:#5f8a4a;
+    --text:#c9d6c1;
+    --muted:#7d8f74;
+    --red:#c0392b;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    font-size:14px;
+    line-height:1.7;
+    color:var(--text);
+    background:
+      radial-gradient(900px 500px at 50% -12%, rgba(120,200,90,.10), transparent 70%),
+      radial-gradient(700px 420px at 100% 100%, rgba(70,130,60,.07), transparent 70%),
+      var(--bg);
+    background-attachment:fixed;
+  }
+
+  /* ============ 顶部声明条 ============ */
+  .notice{
+    position:relative;
+    overflow:hidden;
+    padding:11px 18px;
+    text-align:center;
+    font-size:13px;
+    letter-spacing:.5px;
+    color:#b9d8a0;
+    background:linear-gradient(90deg,#16220f,#20301a,#16220f);
+    border-bottom:1px solid var(--line);
+    transition:background .5s, padding .5s;
+  }
+  .notice::after{
+    content:"";
+    position:absolute; inset:0;
+    background:linear-gradient(90deg,transparent,rgba(150,230,120,.10),transparent);
+    transform:translateX(-100%);
+    animation:sweep 6s linear infinite;
+    pointer-events:none;
+  }
+  @keyframes sweep{ to{ transform:translateX(100%); } }
+
+  .notice.hired{
+    background:linear-gradient(90deg,#3a0b0b,#7c1616,#3a0b0b);
+    border-bottom:2px solid #d94b3a;
+    padding:26px 18px;
+    animation:hiredPulse 2.2s ease-in-out infinite;
+  }
+  @keyframes hiredPulse{
+    0%,100%{ box-shadow:0 0 0 rgba(217,75,58,0); }
+    50%    { box-shadow:0 0 44px rgba(217,75,58,.45); }
+  }
+  .notice.hired .hired-title{
+    font-size:19px; font-weight:700; letter-spacing:3px;
+    color:#ffd9c2; margin-bottom:9px;
+    animation:glowText 2s ease-in-out infinite;
+  }
+  @keyframes glowText{
+    0%,100%{ text-shadow:0 0 6px rgba(255,150,120,.35); }
+    50%    { text-shadow:0 0 18px rgba(255,150,120,.85); }
+  }
+  .notice.hired .hired-body{ font-size:13px; color:#ffcfc0; line-height:2; }
+  .notice.hired .hired-body strong{
+    color:#fff; background:rgba(255,255,255,.13);
+    padding:1px 7px; border-radius:4px; letter-spacing:.5px;
+  }
+  .notice.hired .hired-sign{
+    margin-top:11px; font-size:11px; letter-spacing:1px; color:#d99a8c;
+  }
+
+  /* ============ 页头 ============ */
+  .site-header{
+    display:flex; align-items:center; justify-content:space-between;
+    gap:14px; flex-wrap:wrap;
+    padding:14px 22px;
+    border-bottom:1px solid var(--line);
+    background:rgba(10,15,10,.7);
+  }
+  .brand{ display:flex; align-items:center; gap:10px; }
+  .brand-mark{
+    font-size:18px; color:var(--green);
+    filter:drop-shadow(0 0 6px rgba(140,220,110,.55));
+    animation:bob 3.2s ease-in-out infinite;
+  }
+  @keyframes bob{ 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(-3px); } }
+  .brand-name{ font-size:13px; letter-spacing:3px; color:#dbe9cf; font-weight:600; }
+  .brand-sub{ font-size:11px; letter-spacing:1px; color:var(--muted); }
+
+  .nav a{
+    font-size:12.5px; letter-spacing:1px; color:var(--muted);
+    text-decoration:none; margin-left:16px; transition:color .2s;
+  }
+  .nav a:hover{ color:var(--green); }
+  .nav a.nav-cta{
+    color:#0a0f0a; background:var(--green); padding:4px 12px;
+    border-radius:4px; font-weight:600;
+  }
+  .nav a.nav-cta:hover{ background:#a5e17e; }
+
+  /* ============ 首屏 ============ */
+  .hero{
+    max-width:760px; margin:0 auto;
+    padding:58px 22px 40px; text-align:center;
+  }
+  .hero h1{
+    font-size:22px; font-weight:600; letter-spacing:10px;
+    color:#e2efd8; margin:0 0 20px;
+    animation:fadeUp .9s ease both;
+  }
+  @keyframes fadeUp{ from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:none;} }
+
+  .type-line{
+    font-size:14px; color:var(--green);
+    min-height:26px; letter-spacing:.6px;
+  }
+  .caret{
+    display:inline-block; width:7px; height:14px;
+    background:var(--green); margin-left:3px; vertical-align:-2px;
+    animation:blink 1s steps(1) infinite;
+  }
+  @keyframes blink{ 50%{ opacity:0; } }
+
+  .hero-note{
+    margin-top:18px; font-size:12px; color:var(--muted); letter-spacing:1px;
+  }
+
+  /* ============ 跑马灯 ============ */
+  .marquee{
+    overflow:hidden;
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+    background:#0c140c;
+  }
+  .marquee-track{
+    display:flex; white-space:nowrap; width:max-content;
+    animation:scrollX 30s linear infinite;
+  }
+  .marquee-track span{
+    padding:8px 0; font-size:11.5px; letter-spacing:3px; color:#5f7a52;
+  }
+  @keyframes scrollX{ from{ transform:translateX(0); } to{ transform:translateX(-50%); } }
+
+  /* ============ 通用区块 ============ */
+  .section{
+    max-width:860px; margin:0 auto;
+    padding:38px 22px;
+    border-top:1px solid var(--line);
+  }
+  .section h2{
+    display:flex; align-items:center; gap:9px;
+    font-size:17px; font-weight:600; letter-spacing:2px;
+    color:#dbe9cf; margin:0 0 6px;
+  }
+  .section h2::before{
+    content:""; width:4px; height:16px; border-radius:2px;
+    background:var(--green-dim); display:inline-block;
+  }
+  .section-note{ margin:0; font-size:12.5px; color:var(--muted); }
+  .section-note em{ color:var(--red); font-style:normal; }
+
+  /* ============ 数据条 ============ */
+  .stats{
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
+    gap:10px; margin-top:18px;
+  }
+  .stat{
+    background:var(--panel); border:1px solid var(--line);
+    border-radius:8px; padding:12px 14px;
+  }
+  .stat b{ display:block; font-size:17px; color:var(--green); letter-spacing:1px; }
+  .stat span{ font-size:11.5px; color:var(--muted); }
+
+  /* ============ 岗位卡片 ============ */
+  .jobs{
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(238px,1fr));
+    gap:12px; margin-top:16px;
+  }
+  .job{
+    background:var(--panel); border:1px solid var(--line);
+    border-radius:8px; padding:14px 16px;
+    transition:transform .25s, border-color .25s, box-shadow .25s;
+  }
+  .job:hover{
+    transform:translateY(-3px);
+    border-color:var(--green-dim);
+    box-shadow:0 8px 24px rgba(0,0,0,.45);
+  }
+  .job h3{ margin:0 0 6px; font-size:15px; color:#cfe3bf; letter-spacing:1px; }
+  .job p{ margin:0; font-size:13px; color:var(--muted); line-height:1.7; }
+  .tags{ display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; }
+  .tags span{
+    font-size:11px; padding:2px 8px; border-radius:999px;
+    border:1px solid var(--line); color:var(--green-dim);
+  }
+
+  /* ============ FAQ ============ */
+  details{
+    background:var(--panel); border:1px solid var(--line);
+    border-radius:8px; padding:0 14px; margin-top:10px;
+  }
+  summary{
+    cursor:pointer; padding:11px 0; font-size:13.5px;
+    color:#cfe3bf; list-style:none; letter-spacing:.5px;
+  }
+  summary::-webkit-details-marker{ display:none; }
+  summary::before{ content:"▸ "; color:var(--green-dim); }
+  details[open] summary::before{ content:"▾ "; }
+  details p{ margin:0 0 12px; font-size:13px; color:var(--muted); }
+
+  /* ============ 表单 ============ */
+  .grid{
+    display:grid; grid-template-columns:1fr 1fr;
+    gap:12px; margin-top:18px;
+  }
+  .field{
+    display:flex; flex-direction:column; gap:6px;
+    font-size:12.5px; color:var(--muted);
+  }
+  .field.full{ grid-column:1 / -1; }
+  .field em{ color:var(--red); font-style:normal; }
+  .field input, .field select, .field textarea{
+    width:100%;
+    background:#0d150d; border:1px solid var(--line);
+    border-radius:6px; padding:9px 11px;
+    color:var(--text); font-size:13px; font-family:inherit;
+    transition:border-color .2s, box-shadow .2s, background .2s;
+  }
+  .field textarea{ resize:vertical; min-height:74px; }
+  .field input:focus, .field select:focus, .field textarea:focus{
+    outline:none; border-color:var(--green-dim);
+    background:#0f1a0f;
+    box-shadow:0 0 0 3px rgba(120,200,90,.12);
+  }
+  .field.invalid input{ border-color:var(--red); box-shadow:0 0 0 3px rgba(192,57,43,.16); }
+
+  .submit-btn{
+    margin-top:18px; padding:10px 24px;
+    font-family:inherit; font-size:13.5px; letter-spacing:3px;
+    color:#d8f0c4; cursor:pointer;
+    background:linear-gradient(180deg,#2f4a22,#1d3016);
+    border:1px solid #446b30; border-radius:6px;
+    transition:transform .2s, box-shadow .2s, background .2s;
+  }
+  .submit-btn:hover{
+    background:linear-gradient(180deg,#3c5e2b,#243c1b);
+    box-shadow:0 0 20px rgba(120,200,90,.25);
+    transform:translateY(-1px);
+  }
+  .submit-btn:active{ transform:translateY(0); }
+
+  form.shake{ animation:shake .42s ease; }
+  @keyframes shake{
+    0%,100%{ transform:translateX(0); }
+    20%{ transform:translateX(-6px); }
+    40%{ transform:translateX(6px); }
+    60%{ transform:translateX(-4px); }
+    80%{ transform:translateX(4px); }
+  }
+
+  /* ============ 滚动出现 ============ */
+  .reveal{
+    opacity:0; transform:translateY(14px);
+    transition:opacity .7s ease, transform .7s ease;
+  }
+  .reveal.in{ opacity:1; transform:none; }
+
+  /* ============ 页脚 ============ */
+  .site-footer{
+    border-top:1px solid var(--line);
+    padding:26px 22px 40px;
+    text-align:center;
+    background:#080d08;
+  }
+  .footer-main{
+    font-size:12px; color:var(--muted); letter-spacing:.8px;
+  }
+  .footer-main .dot{ margin:0 8px; opacity:.5; }
+  .footer-fine{
+    max-width:640px; margin:12px auto 0;
+    font-size:11.5px; color:#55654e; line-height:1.9;
+  }
+
+  @media (max-width:600px){
+    .grid{ grid-template-columns:1fr; }
+    .nav a:not(.nav-cta){ display:none; }
+    .hero h1{ font-size:19px; letter-spacing:6px; }
+    .notice.hired .hired-title{ font-size:16px; letter-spacing:1.5px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ========== 顶部声明（彩蛋会替换这里） ========== -->
+<div class="notice" id="notice">
+  <span>郑重声明：本机构全体僵尸已签署《不食用人类大脑公约（第三版）》。植物方的一切相关指控均属造谣。</span>
+</div>
+
+<!-- ========== 页头 ========== -->
+<header class="site-header">
+  <div class="brand">
+    <span class="brand-mark">☠</span>
+    <div>
+      <div class="brand-name">BRAINLESS &amp; CO.</div>
+      <div class="brand-sub">僵尸人力资源部 · 夜间招聘中心</div>
+    </div>
+  </div>
+  <nav class="nav">
+    <a href="#jobs">在招岗位</a>
+    <a href="#faq">常见疑问</a>
+    <a href="#apply" class="nav-cta">投递简历</a>
+  </nav>
+</header>
+
+<!-- ========== 首屏 ========== -->
+<section class="hero">
+  <h1>诚 聘 人 类</h1>
+  <p class="type-line"><span id="tw-text"></span><span class="caret"></span></p>
+  <p class="hero-note">工作地点：墓地大道 13 号 &nbsp;·&nbsp; 通勤班车每晚 23:00 准时发车</p>
+</section>
+
+<!-- ========== 跑马灯 ========== -->
+<div class="marquee">
+  <div class="marquee-track">
+    <span>我们不吃脑子 · 我们是正经企业 · 请勿在门口种植植物 · 夜班津贴已上调 · 我们不 吃 脑 子 · 面试请勿携带脑组织 ·&nbsp;</span>
+    <span>我们不吃脑子 · 我们是正经企业 · 请勿在门口种植植物 · 夜班津贴已上调 · 我们不 吃 脑 子 · 面试请勿携带脑组织 ·&nbsp;</span>
+  </div>
+</div>
+
+<!-- ========== 数据 ========== -->
+<section class="section reveal">
+  <h2>机构概览</h2>
+  <p class="section-note">以下数据由本机构自行统计，绝对真实。</p>
+  <div class="stats">
+    <div class="stat"><b>1892</b><span>成立年份</span></div>
+    <div class="stat"><b>4,096</b><span>在职僵尸</span></div>
+    <div class="stat"><b>0%</b><span>人类员工离职率</span></div>
+    <div class="stat"><b>0</b><span>年度脑子消耗量</span></div>
+  </div>
+</section>
+
+<!-- ========== 岗位 ========== -->
+<section class="section reveal" id="jobs">
+  <h2>在招岗位</h2>
+  <p class="section-note">所有岗位均不含任何与“进食”相关的职责。</p>
+  <div class="jobs">
+    <article class="job">
+      <h3>门岗值守员</h3>
+      <p>职责：站在门口，看起来像有人在家。要求：能站立、能眨眼、不携带豌豆。</p>
+      <div class="tags"><span>夜班</span><span>无需经验</span><span>不含脑</span></div>
+    </article>
+    <article class="job">
+      <h3>夜间巡视协调员</h3>
+      <p>职责：在院子里来回走动。行进速度不限，中途停下发呆属于正常工作表现。</p>
+      <div class="tags"><span>弹性工时</span><span>步行即可</span></div>
+    </article>
+    <article class="job">
+      <h3>草坪观赏顾问</h3>
+      <p>职责：观赏草坪。注意：本岗位<strong>仅限观赏</strong>，严禁任何形式的种植行为。</p>
+      <div class="tags"><span>轻松</span><span>禁止种植</span></div>
+    </article>
+    <article class="job">
+      <h3>食堂试吃员</h3>
+      <p>职责：试吃本机构食堂菜品。食堂仅供应玉米卷，已通过第三方“无脑成分”检测。</p>
+      <div class="tags"><span>包餐</span><span>纯玉米卷</span></div>
+    </article>
+    <article class="job">
+      <h3>通勤接送专员</h3>
+      <p>职责：随接送团队出发，按地址上门接送新同事。出发时间：今晚。</p>
+      <div class="tags"><span>今晚出发</span><span>上门服务</span></div>
+    </article>
+    <article class="job">
+      <h3>家庭安保顾问</h3>
+      <p>职责：协助新同事防范植物入侵。我们强烈建议您不要在门口种植任何植物。</p>
+      <div class="tags"><span>防植物</span><span>长期</span></div>
+    </article>
+  </div>
+</section>
+
+<!-- ========== FAQ ========== -->
+<section class="section reveal" id="faq">
+  <h2>常见疑问</h2>
+  <details>
+    <summary>你们真的不吃人类的脑子吗？</summary>
+    <p>不吃。我们吃玉米卷。真的玉米卷。请不要在面试时携带任何脑组织，我们对此毫无兴趣，甚至有点反感。</p>
+  </details>
+  <details>
+    <summary>为什么面试都安排在半夜？</summary>
+    <p>纯粹出于团队作息偏好与日晒敏感度考虑，与任何进食安排完全无关。请不要过度联想。</p>
+  </details>
+  <details>
+    <summary>入职接送服务是什么？</summary>
+    <p>一项免费的、单程的、非常准时的通勤服务。接送团队会在今晚抵达您填写的地址，无需您做任何准备。</p>
+  </details>
+  <details>
+    <summary>入职后需要注意什么？</summary>
+    <p>只有一条：请勿在您的家门口种植植物。包括但不限于豌豆、向日葵、坚果、樱桃、玉米、卷心菜。</p>
+  </details>
+</section>
+
+<!-- ========== 投递简历 ========== -->
+<section class="section reveal" id="apply">
+  <h2>投递简历</h2>
+  <p class="section-note">带 <em>*</em> 为必填项。我们承诺在 24 小时内（夜间时段）与您取得联系。</p>
+
+  <form id="apply-form" novalidate>
+    <div class="grid">
+      <label class="field">
+        <span>姓名 <em>*</em></span>
+        <input type="text" id="f-name" placeholder="请输入真实姓名" autocomplete="name">
+      </label>
+
+      <label class="field">
+        <span>联系电话 <em>*</em></span>
+        <input type="tel" id="f-phone" placeholder="便于夜间联系" autocomplete="tel">
+      </label>
+
+      <label class="field full">
+        <span>现居住地址（请精确到门牌号） <em>*</em></span>
+        <input type="text" id="f-addr" placeholder="例：XX 市 XX 区 XX 路 13 号 1 单元 101" autocomplete="street-address">
+      </label>
+
+      <label class="field">
+        <span>电子邮箱</span>
+        <input type="email" id="f-mail" placeholder="选填">
+      </label>
+
+      <label class="field">
+        <span>年龄</span>
+        <input type="text" id="f-age" placeholder="选填">
+      </label>
+
+      <label class="field">
+        <span>可接受的夜间通勤时段</span>
+        <select id="f-time">
+          <option>20:00 — 24:00</option>
+          <option>24:00 — 04:00</option>
+          <option>全天均可</option>
+        </select>
+      </label>
+
+      <label class="field">
+        <span>您是否会种植植物？</span>
+        <select id="f-plant">
+          <option>否</option>
+          <option>从不</option>
+          <option>我不会种植任何东西</option>
+          <option>我保证不种</option>
+        </select>
+      </label>
+
+      <label class="field full">
+        <span>备注（可填写您的特长、作息、家门口现状等）</span>
+        <textarea id="f-note" placeholder="例如：我家门口目前是水泥地，无任何植物。"></textarea>
+      </label>
+    </div>
+
+    <button type="submit" class="submit-btn">投 递 简 历</button>
+  </form>
+</section>
+
+<!-- ========== 页脚 ========== -->
+<footer class="site-footer">
+  <div class="footer-main">
+    <span>© 2025 僵尸人力资源部 · 墓地大道 13 号（夜间办公）</span>
+    <span class="dot">·</span>
+    <span>网站署名：Z0-13 号僵尸 / BRAINLESS &amp; CO. HR-IT</span>
+  </div>
+  <p class="footer-fine">
+    本站所有“不吃脑子”的表述均为正式书面承诺，具有法律效力（墓地法）。<br>
+    如您在家门口发现植物，请立即远离并通知我们。
+  </p>
+</footer>
+
+<script>
+/* ============ 打字机文字动画 ============ */
+(function () {
+  const phrases = [
+    '我们不招食物，我们招同事。',
+    '关于“吃脑子”的一切说法，均为植物方的恶意造谣。',
+    '入职礼包已备好，请勿在家门口种植任何植物。',
+    '夜班津贴已上调，玉米卷管够。'
+  ];
+  const el = document.getElementById('tw-text');
+  let pi = 0, ci = 0, deleting = false;
+
+  function tick() {
+    const full = phrases[pi];
+    if (!deleting) {
+      ci++;
+      el.textContent = full.slice(0, ci);
+      if (ci >= full.length) {
+        deleting = true;
+        setTimeout(tick, 1900);
+        return;
+      }
+      setTimeout(tick, 72);
+    } else {
+      ci--;
+      el.textContent = full.slice(0, ci);
+      if (ci <= 0) {
+        deleting = false;
+        pi = (pi + 1) % phrases.length;
+        setTimeout(tick, 380);
+        return;
+      }
+      setTimeout(tick, 28);
+    }
+  }
+  tick();
+})();
+
+/* ============ 滚动淡入 ============ */
+(function () {
+  const items = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) {
+    items.forEach(i => i.classList.add('in'));
+    return;
+  }
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  items.forEach(i => io.observe(i));
+})();
+
+/* ============ 简历投递 + 彩蛋 ============ */
+(function () {
+  const form   = document.getElementById('apply-form');
+  const fName  = document.getElementById('f-name');
+  const fPhone = document.getElementById('f-phone');
+  const fAddr  = document.getElementById('f-addr');
+  const notice = document.getElementById('notice');
+
+  function escapeHtml(str) {
+    return String(str).replace(/[&<>"']/g, c => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[c]));
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+
+    // 必填校验
+    const required = [fName, fPhone, fAddr];
+    let ok = true;
+    required.forEach(inp => {
+      const field = inp.closest('.field');
+      if (!inp.value.trim()) {
+        field.classList.add('invalid');
+        ok = false;
+      } else {
+        field.classList.remove('invalid');
+      }
+    });
+
+    if (!ok) {
+      form.classList.remove('shake');
+      void form.offsetWidth;   // 强制重排以重启动画
+      form.classList.add('shake');
+      return;
+    }
+
+    const name = escapeHtml(fName.value.trim());
+    const addr = escapeHtml(fAddr.value.trim());
+
+    // —— 彩蛋：替换顶部最醒目位置的内容 ——
+    notice.classList.add('hired');
+    notice.innerHTML = `
+      <div class="hired-title">感谢您的投递，恭喜您现已入职！</div>
+      <div class="hired-body">
+        入职接送团队已经出发，将于今晚抵达 <strong>${addr}</strong>。<br>
+        请勿在您的家门口种植植物。请保持门口空旷、灯光常亮、不要堆放豌豆。
+      </div>
+      <div class="hired-sign">—— 僵尸人力资源部 · 「${name}」的入职档案已归档（编号 Z-${Math.floor(Math.random() * 9000 + 1000)}）</div>
+    `;
+
+    // 回到页面顶部，让彩蛋出现在最醒目的位置
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    // 顺带在控制台留一句
+    console.log('%c欢迎入职。请勿种植植物。', 'color:#8ecf6a;font-size:14px;');
+  });
+
+  // 输入时即时清除错误态
+  [fName, fPhone, fAddr].forEach(inp => {
+    inp.addEventListener('input', () => {
+      if (inp.value.trim()) inp.closest('.field').classList.remove('invalid');
+    });
+  });
+})();
+</script>
+</body>
+</html>
